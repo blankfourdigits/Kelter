@@ -78,11 +78,15 @@ Erfahrungen mit weiteren Spielen sind willkommen, siehe [Mitmachen](#mitmachen).
 - Mac mit Apple Silicon (M1 oder neuer), macOS 15 oder neuer
 - Rosetta 2 (Kelter bietet die Installation an)
 - rund 2 GB freier Platz für Wine, dazu der Platz für deine Spiele
+- eine Internetverbindung beim Einrichten: Kelter lädt Wine, die
+  Grafikschichten und Steams Installer selbst (sie stecken nicht im
+  App-Download)
+- Nur für Winetricks-Pakete wie Visual C++: [Homebrew](https://brew.sh) und
+  `brew install cabextract` (Kelter weist darauf hin, wenn es fehlt)
 
 **Zum Bauen**
 
 - Xcode oder die Command Line Tools mit Swift 5.9 oder neuer
-- Für Winetricks: [Homebrew](https://brew.sh) und `brew install cabextract`
 - Nur um Kelters Wine-Dateien selbst zu bauen (sonst lädt Kelter sie):
   `brew install bison mingw-w64`, siehe
   [Kelters Anpassungen an Wine](#kelters-anpassungen-an-wine)
