@@ -1,0 +1,30 @@
+name: Check downloads
+
+# Kelter downloads Wine, DXMT, Winetricks and Steam's installer from pinned
+# URLs. When a project renames or removes a file, setup fails for new users
+# with HTTP 404. This checks every URL in Resources/runtimes.json daily and
+# compares the SHA-256 GitHub publishes for release assets.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - Resources/runtimes.json
+      - scripts/check-downloads.py
+      - .github/workflows/check-downloads.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every download in runtimes.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-downloads.py
