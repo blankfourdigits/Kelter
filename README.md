@@ -90,9 +90,13 @@ Reports on more games are welcome, see [Contributing](#contributing).
 
 ### Download
 
-1. Download `Kelter-<version>.zip` from the
-   [latest release](https://github.com/blankfourdigits/Kelter/releases/latest)
-   and unzip it.
+1. Download
+   [**Kelter-macOS.zip**](https://github.com/blankfourdigits/Kelter/releases/latest/download/Kelter-macOS.zip)
+   (always the newest version) and unzip it. On the
+   [release page](https://github.com/blankfourdigits/Kelter/releases/latest)
+   it is listed under *Assets*; the "Source code" archives there contain only
+   the source code, not the app. Safari may unzip it for you; then
+   `Kelter.app` is already in your Downloads folder.
 2. Move `Kelter.app` to your Applications folder **before** the first start.
    Started straight from Downloads, macOS runs it from a hidden, read-only
    copy at a new place each time.

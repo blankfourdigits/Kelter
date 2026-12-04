@@ -38,7 +38,10 @@ jobs:
       - name: Pack
         id: pack
         run: |
-          ZIP="Kelter-${{ steps.version.outputs.version }}.zip"
+          # A fixed name, so the README can link to the newest app directly
+          # (releases/latest/download/Kelter-macOS.zip). Not Kelter-<version>.zip:
+          # GitHub's own "Source code (zip)" already has that name.
+          ZIP="Kelter-macOS.zip"
           ditto -c -k --keepParent build/Kelter.app "$ZIP"
           shasum -a 256 "$ZIP" > "$ZIP.sha256"
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
@@ -50,7 +53,9 @@ jobs:
           cat > notes.md <<'NOTES'
           ## Install
 
-          1. Download `Kelter-*.zip` below and unzip it.
+          1. Download **Kelter-macOS.zip** below and unzip it. The "Source code"
+             archives contain only the source code, not the app. Safari may
+             unzip it for you; then `Kelter.app` is already in your Downloads.
           2. Move `Kelter.app` to your Applications folder.
           3. Kelter is not notarized by Apple. On the first start macOS blocks
              it: open **System Settings → Privacy & Security** and click
